@@ -1,0 +1,17 @@
+CAL-A3 and CAL-A18 are recurring meetings, not duplicates.
+CRM-1009 and CAL-A10 refer to the same meeting but CRM has status as canceled and also has a later `created_at` time, meaning it was probably canceled. Calendar invite might have been left active.
+CRM-1016 and CAL-A17 have same same date, client, owner and type, but are 2 hours apart.
+
+
+
+Why this problem occurs?
+1. No Shared ID (CRM-1001 vs. CAL-A1)
+2. Reschedules & Format Changes Only Updated in One Place
+3. Sending a New Invite Instead of Editing the Old One (Intra-Source Duplicate)
+4. Placeholder Logging Before Scheduling (Missing Fields & CRM-Only)
+5. Internal Meetings Nobody Logs in a Client CRM (Calendar-Only)
+6. Different Strengths of Each System (Complementary Data)
+ - CRM: client_name, client_company, meeting_type, etc
+ - Calendar knows logistics, exact end_time, duration, attendees, recurring and url if virtual.
+
+Think about which record to give priority to according to the context. Prefer calendar for some fields or CRM for others.
