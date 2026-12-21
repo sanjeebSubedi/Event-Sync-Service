@@ -10,12 +10,12 @@ import MeetingDetail from "./components/MeetingDetail";
 
 const CATEGORY_TABS: { key: CategoryFilter; label: string }[] = [
   { key: "all", label: "All" },
-  { key: "matched_clean", label: "Matched Clean" },
+  { key: "matched_clean", label: "Matched" },
   { key: "conflict", label: "Conflicts" },
   { key: "crm_only", label: "CRM Only" },
   { key: "calendar_only", label: "Calendar Only" },
   { key: "duplicates", label: "Duplicates" },
-  { key: "warnings", label: "Data Warnings" },
+  { key: "warnings", label: "Warnings" },
 ];
 
 export default function App() {
@@ -78,30 +78,12 @@ export default function App() {
     <div className="min-h-screen">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-xl font-bold text-slate-900">
-                Event Sync Service
-              </h1>
-              <p className="text-sm text-slate-500">
-                Reconciled client meetings from CRM & Calendar sources
-              </p>
-            </div>
-            {summary && (
-              <div className="hidden text-right text-xs text-slate-500 sm:block">
-                <div>
-                  {summary.total_unified_meetings} unified meetings from{" "}
-                  {summary.total_raw_crm_records} CRM +{" "}
-                  {summary.total_raw_calendar_records} Calendar records
-                </div>
-                <div>
-                  {summary.conflict_count} conflicts ·{" "}
-                  {summary.intra_source_duplicates_count} duplicate merged ·{" "}
-                  {summary.total_warnings_count} data cleanups
-                </div>
-              </div>
-            )}
-          </div>
+          <h1 className="text-lg font-semibold text-slate-900">
+            Event Sync Service
+          </h1>
+          <p className="text-sm text-slate-500">
+            Client meetings reconciled from CRM &amp; Calendar
+          </p>
         </div>
       </header>
 

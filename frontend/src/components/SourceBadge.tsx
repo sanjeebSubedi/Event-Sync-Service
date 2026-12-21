@@ -1,11 +1,11 @@
 import type { SourceType } from "../api";
 
 const sourceStyles: Record<SourceType, string> = {
-  crm: "bg-blue-100 text-blue-800 border-blue-300",
-  calendar: "bg-emerald-100 text-emerald-800 border-emerald-300",
-  both: "bg-purple-100 text-purple-800 border-purple-300",
-  reconciled: "bg-amber-100 text-amber-800 border-amber-300",
-  none: "bg-slate-100 text-slate-500 border-slate-300",
+  crm: "bg-blue-50 text-blue-500",
+  calendar: "bg-emerald-50 text-emerald-500",
+  both: "bg-slate-100 text-slate-400",
+  reconciled: "bg-slate-50 text-slate-300",
+  none: "text-slate-300",
 };
 
 const sourceLabels: Record<SourceType, string> = {
@@ -19,7 +19,7 @@ const sourceLabels: Record<SourceType, string> = {
 export default function SourceBadge({ source }: { source: SourceType }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold leading-4 ${sourceStyles[source]}`}
+      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium leading-4 ${sourceStyles[source]}`}
     >
       {sourceLabels[source]}
     </span>

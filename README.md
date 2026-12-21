@@ -17,6 +17,7 @@ A full-stack service that ingests client-meeting records from two upstream syste
 9. [Testing](#testing)
 10. [AI Collaboration](#ai-collaboration)
 11. [Time Spent](#time-spent)
+12. [Thought Process](#thought-process)
 
 ---
 
@@ -276,14 +277,28 @@ The suite (`tests/test_reconciliation.py` and `tests/test_api.py`) asserts:
 
 ## AI Collaboration
 
-This project was built with AI assistance throughout. Per the assessment's transparency guidance, the collaborative artifacts are included in-repo:
+This project was built with AI assistance throughout. Per the assessment's transparency guidance, here is where and how AI was used:
+
+- **Data exploration & categorization** — AI helped catalogue both source schemas and categorize all 42 records into duplicates, easily-reconcilable matches, conflicts, and single-source records.
+- **Pipeline design** — the 4-stage reconciliation pipeline was shaped through a lot of back-and-forth conversation with the AI, and captured in `reconcilation_plan.md` (including every edge case and each conflict-resolution rule).
+- **Implementation** — AI assisted with writing the reconciliation engine, the FastAPI backend, the React frontend, and the pytest suite.
+- **Refinement** — AI helped simplify the UI and iterate on the documentation.
+- **README** — AI drafted this document, but I specified which sections it should have and what content each section should contain.
+
+The collaborative artifacts are included in-repo:
 
 - **`reconcilation_plan.md`** — the design document produced while discussing the data categories, the 4-stage pipeline, and each conflict-resolution rule with the AI.
-- **`notes.txt`** — scratch notes on the root causes of the data anomalies (no shared ID, one-sided reschedules, duplicate invites, placeholder logging, complementary source strengths) and the domain-priority intuition (Calendar for logistics, CRM for relationship context).
+- **`thought_process.md`** — a narrative walkthrough of how I worked through the problem, from understanding the sources to categorizing the data, designing the pipeline, and the key decisions along the way.
 - The commit history and this README document the evolution from raw data exploration → categorization → pipeline design → implementation → API → frontend.
 
 ---
 
 ## Time Spent
 
-*To be filled in honestly at submission time.*
+Roughly **8-9 hours** on this problem, including documentation. Most of the time went into understanding the problem, exploring the data, and planning the reconciliation engine. Implementation was relatively straightforward, though it still took time to plan and review the code.
+
+---
+
+## Thought Process
+
+My thought process and approach is documented in [`thought_process.md`](thought_process.md).
